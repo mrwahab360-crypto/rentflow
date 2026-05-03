@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>RentFlow — Property Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="app"></div>
+<div id="toast"></div>
+<div id="modal-root"></div>
+
+<div id="rf-backdrop" class="settings-backdrop" onclick="closeSettings()"></div>
+
+<div id="rf-settings" class="settings-drawer">
+  <div class="settings-head">
+    <span class="settings-head-title">Settings</span>
+    <button onclick="closeSettings()" style="background:none;border:none;color:var(--text2);font-size:22px;cursor:pointer;padding:2px 8px;line-height:1">×</button>
+  </div>
+  <div class="settings-body">
+
+    <!-- Font Size -->
+    <div class="settings-group">
+      <div class="settings-group-label">Font Size</div>
+      <div style="margin-bottom:8px;font-size:12px;color:var(--text2)">Adjust text size for comfortable reading on your device</div>
+      <div class="fs-picker">
+        <button data-fs-btn="sm" onclick="applyFs('sm')" style="font-size:11px">A</button>
+        <button data-fs-btn="md" onclick="applyFs('md')" style="font-size:13px">A</button>
+        <button data-fs-btn="lg" onclick="applyFs('lg')" style="font-size:15px">A</button>
+        <button data-fs-btn="xl" onclick="applyFs('xl')" style="font-size:17px">A</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px">
+        <span style="font-size:10px;color:var(--text3)">Small</span>
+        <span style="font-size:10px;color:var(--text3)">Medium</span>
+        <span style="font-size:10px;color:var(--text3)">Large</span>
+        <span style="font-size:10px;color:var(--text3)">X-Large</span>
+      </div>
+    </div>
+
+    <!-- Theme -->
+    <div class="settings-group">
+      <div class="settings-group-label">Theme</div>
+      <div class="theme-toggle" style="width:100%;gap:6px;padding:4px">
+        <button type="button" data-theme-btn="dark"  style="flex:1;justify-content:center;padding:8px">🌙 Dark</button>
+        <button type="button" data-theme-btn="light" style="flex:1;justify-content:center;padding:8px">☀️ Light</button>
+      </div>
+    </div>
+
+    <!-- Suggestions -->
+    <div class="settings-group">
+      <div class="settings-group-label">💡 Suggestions</div>
+      <div id="s-suggestions"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/lang.js"></script>
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/landlord.js"></script>
+<script src="js/tenant.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
